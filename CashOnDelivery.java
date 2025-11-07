@@ -9,6 +9,12 @@ public class CashOnDelivery extends Payment {
     @Override
     public void processPayment() {
         System.out.println("cash will be collected at deliveryAddess: " + deliveryAddess);
+        marksAsCompleted();
+
+    }
+    @Override
+    public boolean validate(){
+        return deliveryAddess !=null && !deliveryAddess.isEmpty();
     }
 }
 

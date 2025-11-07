@@ -17,4 +17,8 @@ public class BankTransfer extends Payment{
         System.out.println("Initiating bank transfer to "+bankName+ " using account "+accountnumber+ " with reference "+referanceCode);
         marksAsCompleted();
     }
+    @Override
+    public boolean validate() {
+        return bankName !=null && !bankName.isEmpty() && accountnumber != null && !accountnumber.isEmpty();
+    }
 }
